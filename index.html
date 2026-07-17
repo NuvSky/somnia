@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="SOMNIA — 一台可以进入语言深处的梦境机器" />
+  <link rel="icon" href="data:," />
+  <title>SOMNIA · 梦境机器</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 3D 场景画布 -->
+  <div id="canvas-wrap" aria-hidden="true"></div>
+
+  <!-- 暗角与胶片颗粒 -->
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- WebGL 降级提示 -->
+  <div id="fallback-notice" class="fallback-notice hidden" role="status">
+    当前浏览器无法进入完整梦境，已为你切换到静默模式。
+  </div>
+
+  <!-- 致命错误提示 -->
+  <div id="error-box" class="error-box hidden" role="alert">
+    <p id="error-message">梦境机器暂时无法启动。</p>
+    <button id="retry-btn" class="btn" type="button">重新尝试</button>
+  </div>
+
+  <!-- 状态一：输入 -->
+  <main id="intro" class="layer intro">
+    <h1 class="title">SOMNIA</h1>
+    <p class="subtitle">一台可以进入语言深处的梦境机器</p>
+    <p class="prompt">“告诉我，一句你始终无法忘记的话。”</p>
+
+    <form id="intro-form" class="intro-form" autocomplete="off" novalidate>
+      <input
+        id="sentence-input"
+        class="sentence-input"
+        type="text"
+        maxlength="60"
+        placeholder="那天之后，我再也没有见过她。"
+        aria-label="输入一句你无法忘记的话"
+      />
+      <button id="enter-btn" class="btn btn-primary" type="submit">进入梦境</button>
+    </form>
+    <p id="input-error" class="input-error" aria-live="polite"></p>
+
+    <p class="foot-note">请在安静的地方进入。</p>
+  </main>
+
+  <!-- 过场：加载 -->
+  <div id="loading" class="layer loading hidden" aria-live="polite">
+    <p id="loading-text" class="loading-text">正在拆开这句话……</p>
+  </div>
+
+  <!-- 状态二：梦境 HUD -->
+  <div id="hud" class="hud hidden">
+    <header class="hud-top">
+      <div class="hud-brand">
+        <span class="hud-title">SOMNIA</span>
+        <span id="session-id" class="hud-session">DREAM SESSION 001</span>
+      </div>
+      <button id="back-btn" class="btn btn-ghost" type="button">返回</button>
+    </header>
+    <footer class="hud-bottom">
+      <p id="hints" class="hud-hints">移动鼠标观察 · 点击触碰记忆 · 滚轮改变深度</p>
+      <div class="hud-right">
+        <button id="listen-btn" class="btn btn-ghost" type="button">聆听回声</button>
+        <p class="hud-depth">梦境深度 <span id="depth-value">0.0%</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 状态三：梦境回声 -->
+  <section
+    id="echo-panel"
+    class="layer echo hidden"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="echo-label"
+    aria-describedby="echo-text"
+    tabindex="-1"
+  >
+    <p id="echo-label" class="echo-label">梦境回声</p>
+    <p id="echo-text" class="echo-text"></p>
+    <div class="echo-source">
+      <p class="echo-source-label">你进入梦境时留下的话</p>
+      <p id="echo-origin" class="echo-origin"></p>
+    </div>
+    <div class="echo-actions">
+      <button id="drift-btn" class="btn btn-ghost" type="button">继续漂流</button>
+      <button id="restart-btn" class="btn btn-primary" type="button">重新输入</button>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="noscript">这台机器需要 JavaScript 才能运转。</div>
+  </noscript>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
